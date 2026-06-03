@@ -28,6 +28,19 @@ function showModal(member, marriageMap, memberMap) {
     return `${parseInt(parts[2])} ${months[parseInt(parts[1]) - 1]} ${parts[0]}`;
   };
 
+  // Calculate age
+  const calcAge = (birth, death) => {
+    if (!birth) return '—';
+    const b = new Date(birth);
+    const end = death ? new Date(death) : new Date();
+    if (isNaN(b)) return '—';
+    let age = end.getFullYear() - b.getFullYear();
+    const m = end.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && end.getDate() < b.getDate())) age--;
+    if (age < 0) return '—';
+    return death ? `${age} tahun (saat wafat)` : `${age} tahun`;
+  };
+
   const accentColor = isMale ? '#3B82F6' : '#EC4899';
   const bgLight     = isMale ? '#EFF6FF' : '#FDF2F8';
   const textColor   = isMale ? '#1D4ED8' : '#9D174D';
@@ -39,7 +52,16 @@ function showModal(member, marriageMap, memberMap) {
   document.getElementById('modal-name').textContent   = member.name;
   document.getElementById('modal-gender').textContent = isMale ? '👨 Laki-laki' : '👩 Perempuan';
   document.getElementById('modal-born').textContent   = fmtDate(member.birth_date);
-  document.getElementById('modal-died').textContent   = member.death_date ? fmtDate(member.death_date) : '—';
+  document.getElementById('modal-age').textContent    = calcAge(member.birth_date, member.death_date);
+
+  // Show/hide death row
+  const diedRow = document.getElementById('modal-died-row');
+  if (member.death_date) {
+    diedRow.style.display = 'flex';
+    document.getElementById('modal-died').textContent = fmtDate(member.death_date);
+  } else {
+    diedRow.style.display = 'none';
+  }
   document.getElementById('modal-phone').textContent  = member.phone || '—';
   document.getElementById('modal-address').textContent = member.address || '—';
   document.getElementById('modal-notes').textContent  = member.notes || '—';
