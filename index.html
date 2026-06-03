@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silsilah Keluarga</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-title">Silsilah <span>Keluarga</span></div>
+    <div class="header-legend">
+      <div class="legend-item">
+        <div class="legend-box male"></div>
+        <span>Laki-laki</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box female"></div>
+        <span>Perempuan</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-line"></div>
+        <span>Menikah</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-text">Memuat data keluarga…</div>
+  </div>
+
+  <!-- APP -->
+  <div id="app">
+    <div id="tree-container">
+      <div id="tree-inner">
+        <svg id="family-svg"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZOOM CONTROLS -->
+  <div class="zoom-controls">
+    <button class="zoom-btn" id="btn-zoom-in"  title="Perbesar">＋</button>
+    <button class="zoom-btn" id="btn-zoom-out" title="Perkecil">－</button>
+    <button class="zoom-btn" id="btn-reset"    title="Reset">⤢</button>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay"></div>
+
+  <!-- MODAL DETAIL -->
+  <div id="modal">
+    <div class="modal-header">
+      <div id="modal-avatar"></div>
+      <img id="modal-photo" src="" alt="" style="display:none" />
+      <div class="modal-header-text">
+        <div id="modal-name"></div>
+        <div id="modal-gender"></div>
+      </div>
+      <button id="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-row">
+        <span class="modal-label">📅 Lahir</span>
+        <span class="modal-value" id="modal-born"></span>
+      </div>
+      <div class="modal-row">
+        <span class="modal-label">🕊️ Wafat</span>
+        <span class="modal-value" id="modal-died"></span>
+      </div>
+      <hr class="modal-divider" />
+      <div class="modal-row">
+        <span class="modal-label">💍 Pasangan</span>
+        <span class="modal-value" id="modal-spouse"></span>
+      </div>
+      <div class="modal-row">
+        <span class="modal-label">👨‍👩‍👧 Anak</span>
+        <span class="modal-value" id="modal-children"></span>
+      </div>
+      <hr class="modal-divider" />
+      <div class="modal-row">
+        <span class="modal-label">📞 Telepon</span>
+        <span class="modal-value" id="modal-phone"></span>
+      </div>
+      <div class="modal-row">
+        <span class="modal-label">📍 Alamat</span>
+        <span class="modal-value" id="modal-address"></span>
+      </div>
+      <div class="modal-row">
+        <span class="modal-label">📝 Catatan</span>
+        <span class="modal-value" id="modal-notes"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/fetcher.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
